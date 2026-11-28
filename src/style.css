@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --color-ink: #171a1a;
+  --color-muted: #575f65;
+  --color-line: #e2e5e7;
+  --color-paper: #f6f7f8;
+  --color-lime: #baf46d;
+}
+
+@layer base {
+  :root { color: var(--color-ink); background: var(--color-paper); color-scheme: light; }
+  body { @apply m-0 min-w-[280px] font-sans antialiased; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button:not(:disabled) { cursor: pointer; }
+  button:disabled { cursor: default; }
+  button:focus-visible, a:focus-visible, input:focus-visible, .file-button:focus-within {
+    outline: 2px solid #477818; outline-offset: 3px;
+  }
+  input { @apply min-w-0 text-base; }
+  h1, h2, h3 { text-wrap: balance; }
+  svg { flex: none; }
+}
+
+@layer components {
+  .center-page { @apply grid min-h-svh place-items-center p-6; }
+  .brand { @apply inline-flex items-center gap-3 text-lg font-black tracking-[-.055em] whitespace-nowrap; }
+  .brand-icon { @apply grid size-9 place-items-center rounded-[10px] bg-lime text-ink; }
+  .brand-way { color: inherit; }
+  .brand small { @apply ml-[7px] text-xs font-bold tracking-[.11em] text-muted; }
+  .footer-brand { @apply text-[.8125rem] tracking-wide text-muted; }
+  .footer-brand b { @apply ml-0.5 font-extrabold tracking-wide text-ink; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2.5 rounded-[11px] border border-transparent px-4 py-2.5 text-center text-sm font-bold transition-colors disabled:opacity-55; }
+  .primary { @apply bg-lime text-ink; }
+  .primary:not(:disabled):hover { background: #abe85c; }
+  .secondary { @apply border-line bg-white text-ink; }
+  .secondary:not(:disabled):hover { @apply bg-paper; }
+  .danger { @apply bg-red-700 text-white; }
+  .danger:not(:disabled):hover { @apply bg-red-800; }
+  .icon-btn { @apply inline-grid size-10 shrink-0 place-items-center rounded-lg text-muted transition-colors disabled:opacity-35; }
+  .icon-btn:not(:disabled):hover { @apply bg-[#eff1f2] text-ink; }
+  .icon-btn.destructive:not(:disabled):hover { @apply bg-red-50 text-red-700; }
+  .notice { @apply flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm leading-relaxed text-red-900; overflow-wrap: anywhere; }
+  .notice svg { margin-top: 2px; }
+  .state-inline { @apply inline-flex items-center gap-2.5 text-sm font-medium text-muted; }
+  .spin { animation: rotate 900ms linear infinite; }
+  .toast-region { @apply pointer-events-none fixed inset-x-4 bottom-5 z-20 flex justify-center; bottom: max(1.25rem, env(safe-area-inset-bottom)); }
+  .toast { @apply inline-flex max-w-full items-center gap-2.5 rounded-xl bg-ink px-4 py-3 text-sm leading-snug font-semibold text-white shadow-xl; animation: rise .18s ease-out; }
+  .toast svg { @apply text-lime; }
+
+  .field { @apply flex min-w-0 flex-col gap-1.5; }
+  .field > label { @apply text-sm font-bold; }
+  .field > input, .input-shell { @apply min-h-11 w-full rounded-[10px] border border-line bg-white; }
+  .field > input { @apply px-3 py-2.5; }
+  .input-shell { @apply flex items-center gap-2.5 px-3 text-muted; }
+  .input-shell input { @apply min-h-[43px] flex-1 bg-transparent py-2 text-ink outline-none; }
+  .input-shell input:focus-visible { outline: none; }
+  .input-shell:focus-within { border-color: #649633; box-shadow: 0 0 0 3px #64963328; }
+  .input-shell > .icon-btn { @apply -mr-2; }
+  input::placeholder { color: #626a70; opacity: 1; }
+  .field-hint { @apply text-[.8125rem] leading-snug text-muted; overflow-wrap: anywhere; }
+  .field-warning { @apply rounded-lg bg-amber-50 px-2.5 py-2 text-sm text-amber-900; }
+
+  .login-layout { @apply grid min-h-svh bg-white lg:grid-cols-[.95fr_1.05fr]; }
+  .login-aside { @apply relative hidden min-h-svh flex-col justify-between overflow-hidden bg-[#191e1a] p-11 text-white lg:flex xl:p-14; isolation: isolate; }
+  .login-aside .brand small { color: #adb8ab; }
+  .login-art { @apply pointer-events-none absolute inset-0 grid place-items-center overflow-hidden; z-index: -1; mask-image: linear-gradient(transparent, black 20%, black 76%, transparent); }
+  .login-art > span { @apply absolute aspect-square w-[min(93%,44rem)] rounded-full border border-[#3b4938]; }
+  .login-art > span:nth-child(2) { scale: .79; }
+  .login-art > span:nth-child(3) { scale: .58; }
+  .login-art > span:nth-child(4) { scale: .38; }
+  .login-art > div { @apply grid size-36 place-items-center rounded-[38px] border border-[#56684d] bg-[#273425] text-lime; rotate: -8deg; box-shadow: 0 0 75px #baf46d16; }
+  .login-main { @apply mx-auto flex min-h-svh w-full max-w-xl flex-col justify-center gap-9 px-6 py-8 sm:px-12 lg:px-14; }
+  .login-main > footer { @apply pt-2; }
+  .login-mobile-brand { @apply lg:hidden; }
+  .login-content { @apply flex flex-col gap-3; }
+  .login-lock { @apply mb-1 grid size-12 place-items-center rounded-[14px] bg-[#eef7e5] text-[#375929]; }
+  .login-content h1 { @apply text-[clamp(1.75rem,5vw,2.55rem)] leading-tight font-extrabold tracking-[-.062em]; }
+  .login-content > p { @apply mb-2 leading-relaxed text-muted; }
+  .login-form { @apply grid gap-4; }
+  .login-submit { @apply mt-2 min-h-12; }
+
+  .admin-shell { @apply flex min-h-svh flex-col; }
+  .admin-header { @apply border-b border-line bg-white; }
+  .admin-header-inner { @apply mx-auto flex min-h-[68px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-8; }
+  .admin-account { @apply flex min-w-0 items-center gap-2.5; }
+  .account-avatar { @apply hidden size-8 shrink-0 place-items-center rounded-full bg-[#eff2ed] text-[#416332] sm:grid; }
+  .account-email { @apply hidden max-w-[16rem] truncate text-sm text-muted sm:block; }
+  .signout-icon { @apply border border-line; }
+  .admin-main { @apply mx-auto w-full max-w-7xl flex-1 px-4 pt-8 pb-10 sm:px-8 sm:pt-12; }
+  .admin-heading { @apply mb-7 flex flex-wrap items-end justify-between gap-4; }
+  .admin-heading h1 { @apply mb-1 text-[clamp(2rem,5vw,3rem)] leading-[1.06] font-extrabold tracking-[-.06em]; }
+  .admin-heading p { @apply max-w-xl leading-relaxed text-muted; }
+  .admin-footer { @apply px-4 pt-3 pb-6 text-center; }
+  .client-panel { @apply overflow-hidden rounded-2xl border border-line bg-white; }
+  .panel-toolbar { @apply flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-4 sm:px-6; }
+  .panel-title { @apply flex items-center gap-2.5; }
+  .panel-title h2 { @apply text-lg font-extrabold tracking-tight; }
+  .count-pill { @apply rounded-full bg-[#eff1f2] px-2 py-[2px] text-sm font-bold text-muted; }
+  .search { @apply w-full sm:w-[270px]; }
+  .panel-state { @apply grid min-h-60 place-content-center justify-items-center gap-3 px-5 py-8 text-center; }
+  .empty-state h3 { @apply text-lg font-extrabold tracking-tight; }
+  .empty-state p { @apply max-w-sm text-sm text-muted; }
+  .empty-icon { @apply mb-1 grid size-14 place-items-center rounded-2xl bg-[#edf6e6] text-[#416332]; }
+  .client-table { @apply w-full border-collapse text-left text-sm; }
+  .client-table th { @apply bg-[#f8f9f9] py-3 pr-3 pl-4 text-sm font-semibold text-muted; }
+  .client-table td { @apply border-t border-line py-2.5 pr-3 pl-4 align-middle; overflow-wrap: anywhere; }
+  .client-table th:last-child, .client-table td:last-child { @apply pr-4; }
+  .client-table th:last-child { @apply text-right; }
+  .table-business { @apply flex items-center gap-2.5; }
+  .initials { @apply grid size-9 shrink-0 place-items-center rounded-[10px] bg-[#edf6e6] text-[.8125rem] font-bold text-[#416332]; }
+  .table-ssid span, .table-link span { @apply flex items-center gap-2 text-muted; }
+  .table-link span { @apply font-mono text-[.8125rem]; }
+  .table-date { @apply whitespace-nowrap text-muted; }
+  .table-actions { @apply flex flex-wrap justify-end gap-0.5; }
+  .panel-pagination { @apply flex items-center justify-between border-t border-line px-4 py-2 text-sm text-muted sm:px-6; }
+  .panel-pagination > div { @apply flex gap-1; }
+
+  dialog { @apply fixed inset-0 m-auto max-h-[calc(100dvh-1.5rem)] overflow-auto rounded-2xl border border-line bg-white p-0 text-ink shadow-2xl; width: min(calc(100% - 1.5rem), 35rem); }
+  dialog[open] { animation: rise .18s ease-out; }
+  dialog::backdrop { background: #17201ba0; backdrop-filter: blur(3px); }
+  .dialog-inner { @apply p-5 sm:p-6; }
+  .dialog-head { @apply mb-5 flex items-start justify-between gap-2; }
+  .dialog-head h2 { @apply text-2xl font-extrabold tracking-[-.045em]; }
+  .dialog-head p { @apply mt-1 text-sm leading-relaxed text-muted; }
+  .dialog-head > .icon-btn { @apply -mt-1 -mr-1; }
+  .client-form { @apply grid gap-4; }
+  .client-form fieldset { @apply grid min-w-0 gap-4; }
+  .form-grid { @apply grid gap-4 sm:grid-cols-2; }
+  .slug-input { @apply gap-0; }
+  .slug-input span { @apply font-mono text-sm; }
+  .optional { @apply font-normal text-muted; }
+  .logo-field { @apply flex flex-wrap items-center gap-2; }
+  .logo-field img { @apply size-11 rounded-lg border border-line bg-white object-contain; }
+  .file-button { @apply relative cursor-pointer; }
+  .file-button input { @apply absolute inset-0 size-full cursor-pointer opacity-0; }
+  .dialog-actions { @apply flex flex-wrap justify-end gap-2 border-t border-line pt-4; }
+  .delete-copy { @apply mb-5 leading-relaxed text-muted; overflow-wrap: anywhere; }
+
+  .guest-page { @apply flex min-h-svh flex-col items-center justify-center gap-3.5 px-4 py-4 sm:gap-5 sm:py-10; background: radial-gradient(ellipse at 50% 0%, #edf5e8, transparent 57%), var(--color-paper); }
+  .guest-card { @apply w-full max-w-[440px] rounded-[25px] border border-line bg-white p-5 sm:p-7; box-shadow: 0 20px 60px #232d1e0d; }
+  .guest-intro { @apply flex flex-col items-center gap-2.5 text-center; }
+  .wifi-art { @apply mb-1 grid size-[72px] shrink-0 place-items-center rounded-[23px] bg-lime text-ink; box-shadow: inset 0 0 0 1px #0000000b; }
+  .guest-business { @apply flex max-w-full items-center justify-center gap-2 rounded-full bg-paper px-3 py-1.5 text-sm leading-snug font-bold text-muted; overflow-wrap: anywhere; }
+  .guest-business img { @apply size-9 shrink-0 rounded bg-white object-contain; }
+  .guest-intro h1, .guest-state h1 { @apply text-[clamp(1.625rem,6.8vw,2.15rem)] leading-tight font-extrabold tracking-[-.06em]; }
+  .guest-intro p, .guest-state p { @apply leading-relaxed text-muted; }
+  .guest-credentials { @apply mt-5 grid gap-3; }
+  .guest-field { @apply grid gap-0.5 rounded-[13px] border border-line bg-[#f8f9f9] px-3.5 py-2; }
+  .guest-field label { @apply text-sm font-medium text-muted; }
+  .guest-value { @apply flex min-w-0 items-center gap-1; }
+  .guest-value input { @apply min-h-9 w-full bg-transparent text-base font-bold; border-radius: 4px; }
+  .guest-value .icon-btn { @apply -mr-2 size-11; }
+  .copy-password { @apply min-h-[49px] w-full text-base; }
+  .guest-help { @apply mt-4 flex items-start gap-2.5 rounded-[13px] bg-[#f2f5ef] px-3.5 py-3 text-sm leading-relaxed text-muted; }
+  .guest-help strong { @apply font-bold text-ink; }
+  .guest-help svg { @apply mt-0.5 text-[#416332]; }
+  .guest-state { @apply flex min-h-56 flex-col items-center justify-center gap-3 text-center; }
+}
+
+@media (max-width: 760px) {
+  .client-table, .client-table tbody { display: block; }
+  .client-table thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .client-table tr { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; padding: .85rem 1rem; border-bottom: 1px solid var(--color-line); }
+  .client-table tr:last-child { border-bottom: 0; }
+  .client-table td, .client-table td:last-child { border: 0; padding: 0; }
+  .client-table .table-date { display: none; }
+  .table-actions { justify-content: flex-start; }
+  .table-actions .icon-btn { width: 44px; height: 44px; }
+  .table-ssid span, .table-link span { min-height: 24px; }
+}
+
+@keyframes rotate { to { transform: rotate(360deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+}
